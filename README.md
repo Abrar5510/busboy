@@ -19,7 +19,7 @@ The repo has two ways to go from a command to motion:
 
 Everything is benchmarked per OpenVINO device (CPU / iGPU / NPU) and can be reproduced on Intel hardware with one command.
 
-> Demo video: _link pending_. `results/videos/demo.mp4` (2.5 min) is built with `python -m scripts.make_demo`.
+> Demo video: `results/videos/demo.mp4` (2.5 min) is not in this repo. Build it with `python -m scripts.make_demo`.
 >
 > Headline: on 10 held-out randomized seeds per task, the agent completes 56/60 episodes (nominal), 56/60 with unseen instruction wording, 49/60 under 1.5× randomization, and 45/50 free-form arm-naming commands. The expert with ground-truth poses scores 57/60 and 49/60. Everything reported here, including the demo, ran on one Apple M4 laptop; no Intel Core Ultra hardware was available (see Limitations).
 
