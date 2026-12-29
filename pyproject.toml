@@ -14,3 +14,6 @@ dependencies = [
     "openvino>=2024.4",
     "openvino-genai==2026.3.1.0",
 ]
+
+[tool.setuptools]
+packages = ["dinner", "sim"]
