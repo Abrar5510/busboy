@@ -157,6 +157,15 @@ bash scripts/eval_agent_all.sh                                       # every age
 uv run python -m scripts.make_demo                                   # results/videos/demo.mp4
 ```
 
+**Skip collecting and training:** the datasets, final checkpoints, OpenVINO exports and rollout videos are on the [data-v1 release](https://github.com/Abrar5510/busboy/releases/tag/data-v1) (about 3.3 GB). To fetch the two trained policies and the exports:
+```bash
+gh release download data-v1 -R Abrar5510/busboy -p 'model-*.tar' -p 'openvino-exports.tar'
+mkdir -p outputs/train && for f in model-*.tar; do tar -xf "$f" -C outputs/train; done
+tar -xf openvino-exports.tar -C results
+ln -s 004500 outputs/train/smolvla_dinner/checkpoints/last
+ln -s 008000 outputs/train/act_dinner/checkpoints/last
+```
+
 **1. Collect** (50 episodes per task, all six tasks):
 ```bash
 uv run python -m scripts.collect --episodes-per-task 50
